@@ -19,7 +19,7 @@ A small prompt on the first start asks you to do this.
 
 Get the latest setup from the [Releases page](../../releases/latest):
 
-1. Download **RustiPlay Setup.exe**.
+1. Download **RustiPlay_Setup.exe**.
 2. Run it. No other tool is needed on the PC; the setup carries everything.
 3. Start RustiPlay from the Start menu or the desktop shortcut.
 
