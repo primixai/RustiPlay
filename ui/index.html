@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustiPlay</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <button class="win-btn side-toggle" id="sideToggle" title="Change sidebar (Ctrl B)" aria-label="Change sidebar">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none"><rect x="1.6" y="2.4" width="12.8" height="11.2" rx="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M6 2.7v10.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <div class="brand" data-tauri-drag-region>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="none" stroke="#b8a6ff" stroke-width="1.6"/><path d="M9.6 7.6v8.8a.6.6 0 0 0 .92.5l6.9-4.4a.6.6 0 0 0 0-1l-6.9-4.4a.6.6 0 0 0-.92.5Z" fill="#ededf2"/></svg>
+        </span>
+        <span class="brand-name">RustiPlay</span>
+      </div>
+      <div class="title-drag" data-tauri-drag-region></div>
+      <div class="win-controls">
+        <button class="win-btn" id="winMin" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+        <button class="win-btn" id="winMax" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 16 16" width="14" height="14"><rect x="3.6" y="3.6" width="8.8" height="8.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <button class="win-btn close" id="winClose" title="Close" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="shell">
+      <aside id="sidebar">
+        <div class="side-full">
+          <button id="openBtn" class="btn btn-primary open-btn" title="Open file (Ctrl O)">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Open file</span>
+            <kbd>Ctrl O</kbd>
+          </button>
+
+          <div class="side-scroll">
+            <div class="side-label">Library</div>
+            <button class="nav-item active" id="homeNav" title="Home">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M3.5 8.6 10 3.2l6.5 5.4v7.2a1 1 0 0 1-1 1h-3.3v-4.6H7.8v4.6H4.5a1 1 0 0 1-1-1V8.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="nav-item" id="ytNav" title="YouTube downloader">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><rect x="2.8" y="4.6" width="14.4" height="10.8" rx="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 7.8v4.4l3.8-2.2-3.8-2.2Z" fill="currentColor"/></svg>
+              <span>YouTube</span>
+            </button>
+
+          </div>
+
+          <div class="side-foot">
+            <button class="nav-item side-settings" id="settingsBtn" title="Settings (Ctrl ,)">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M3.5 6.2h7M14 6.2h2.5M3.5 13.8h2.5M9.5 13.8h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12.4" cy="6.2" r="1.7" stroke="currentColor" stroke-width="1.5"/><circle cx="7.6" cy="13.8" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Settings</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="side-rail" aria-hidden="false">
+          <button class="rail-btn primary" id="railOpen" title="Open file (Ctrl O)" aria-label="Open file">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+          <button class="rail-btn active" id="railHome" title="Home" aria-label="Home">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M3.5 8.6 10 3.2l6.5 5.4v7.2a1 1 0 0 1-1 1h-3.3v-4.6H7.8v4.6H4.5a1 1 0 0 1-1-1V8.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="rail-btn" id="railYt" title="YouTube downloader" aria-label="YouTube downloader">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><rect x="2.8" y="4.6" width="14.4" height="10.8" rx="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 7.8v4.4l3.8-2.2-3.8-2.2Z" fill="currentColor"/></svg>
+          </button>
+          <div class="rail-foot">
+            <button class="rail-btn" id="railSettings" title="Settings (Ctrl ,)" aria-label="Settings">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M3.5 6.2h7M14 6.2h2.5M3.5 13.8h2.5M9.5 13.8h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12.4" cy="6.2" r="1.7" stroke="currentColor" stroke-width="1.5"/><circle cx="7.6" cy="13.8" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main">
+        <section id="homeView">
+          <div class="hero">
+            <div class="hero-eyebrow pop" style="--i:0"><span class="eyebrow-dot"></span>All-in-one opener</div>
+            <h1 class="hero-title pop" style="--i:1">Open anything.</h1>
+            <p class="hero-sub pop" style="--i:2">PDF, documents, spreadsheets, photos, video and audio.<br/>One fast app, one calm place.</p>
+          </div>
+
+          <div class="cards" id="cards">
+            <button class="card pop" style="--i:3" data-kind="pdf">
+              <span class="card-icon" style="color:#b8a6ff">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 3.5h7l4 4v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 18.5v-13A1.5 1.5 0 0 1 7.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.8V8h4.1" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="card-title">PDF</span>
+              <span class="card-desc">Fast page-by-page reading with zoom</span>
+            </button>
+
+            <button class="card pop" style="--i:4" data-kind="doc">
+              <span class="card-icon" style="color:#b8a6ff">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4h11A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 9h7M8.5 12.2h7M8.5 15.4h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="card-title">Documents</span>
+              <span class="card-desc">Word, RTF, ODT and plain text</span>
+            </button>
+
+            <button class="card pop" style="--i:5" data-kind="sheet">
+              <span class="card-icon" style="color:#8fe3d2">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="4" y="4.5" width="16" height="15" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5h16M4 14.5h16M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="card-title">Spreadsheets</span>
+              <span class="card-desc">Excel, OpenDocument and CSV</span>
+            </button>
+
+            <button class="card pop" style="--i:6" data-kind="image">
+              <span class="card-icon" style="color:#8fe3d2">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5 9.5 12l3.5 3.2 2.8-2.4 3.7 3.4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="card-title">Photos</span>
+              <span class="card-desc">Zoom, pan and rotate any image</span>
+            </button>
+
+            <button class="card pop" style="--i:7" data-kind="video">
+              <span class="card-icon" style="color:#b8a6ff">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 9.4v5.2l4.4-2.6-4.4-2.6Z" fill="currentColor"/></svg>
+              </span>
+              <span class="card-title">Video</span>
+              <span class="card-desc">MP4, WebM, MOV and more</span>
+            </button>
+
+            <button class="card pop" style="--i:8" data-kind="audio">
+              <span class="card-icon" style="color:#8fe3d2">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M9 17.5V6.8l9-2v10.4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="15.2" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="card-title">Audio</span>
+              <span class="card-desc">MP3, WAV, FLAC, OGG and more</span>
+            </button>
+          </div>
+
+          <div class="home-actions pop" style="--i:9">
+            <div class="home-drop">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 15V5m0 0L8 9m4-4 4 4M5 15.5v1.8A2.2 2.2 0 0 0 7.2 19.5h9.6a2.2 2.2 0 0 0 2.2-2.2v-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Drag a file here, or press <kbd>Ctrl O</kbd></span>
+            </div>
+            <button class="btn btn-ghost" id="newTextBtn" title="Create a new text file">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              New text file
+            </button>
+          </div>
+        </section>
+
+        <section id="ytView" hidden>
+          <div class="yt-wrap">
+            <div class="hero-eyebrow pop" style="--i:0"><span class="eyebrow-dot"></span>YouTube downloader</div>
+            <h1 class="yt-title pop" style="--i:1">Save videos for offline.</h1>
+            <p class="yt-sub pop" style="--i:2">Paste a YouTube link. RustiPlay downloads the video to your Downloads folder.</p>
+            <div class="yt-card pop" style="--i:3">
+              <label class="yt-label" for="ytUrl">Video link</label>
+              <div class="yt-input-row">
+                <input id="ytUrl" class="field" type="text" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off" />
+                <button class="btn btn-ghost" id="ytPaste" title="Paste from clipboard">Paste</button>
+              </div>
+              <div class="yt-label">Format</div>
+              <div class="chip-row" id="ytModes">
+                <button class="chip-btn active" data-mode="video">Video · MP4 (up to 1080p)</button>
+                <button class="chip-btn" data-mode="audio">Audio only · MP3</button>
+              </div>
+              <div class="yt-actions">
+                <button class="btn btn-primary" id="ytDownload">Download</button>
+                <button class="btn btn-ghost" id="ytCancel" title="Stop this download" hidden>Cancel</button>
+                <span class="yt-hint" id="ytHint">Checking the downloader…</span>
+              </div>
+              <div class="yt-progress" id="ytProgress" hidden>
+                <div class="yt-bar" id="ytBar"><div class="yt-bar-fill" id="ytFill"></div></div>
+                <div class="yt-status"><span id="ytStatus">Starting…</span><span id="ytPercent">0%</span></div>
+              </div>
+              <div class="yt-done" id="ytDone" hidden></div>
+            </div>
+            <p class="yt-foot">Only download videos you have the right to save. Downloads use yt-dlp and go to your Downloads folder.</p>
+          </div>
+        </section>
+
+        <section id="viewerView" hidden>
+          <div id="toolbar">
+            <div class="file-id">
+              <span id="fileChip" class="chip">FILE</span>
+              <div class="file-text">
+                <div id="fileName" class="file-name">Untitled</div>
+                <div id="fileMeta" class="file-meta">—</div>
+              </div>
+            </div>
+            <div id="toolControls" class="tools"></div>
+            <div class="tools tools-end">
+              <button class="icon-btn" id="prevBtn" title="Previous" aria-label="Previous" hidden>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M15.5 5.2v9.6a.5.5 0 0 1-.78.42l-7.2-4.8a.5.5 0 0 1 0-.84l7.2-4.8a.5.5 0 0 1 .78.42Z" fill="currentColor"/><path d="M4.8 5v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+              <button class="icon-btn" id="nextBtn" title="Next" aria-label="Next" hidden>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4.5 5.2v9.6a.5.5 0 0 0 .78.42l7.2-4.8a.5.5 0 0 0 0-.84L5.28 4.78a.5.5 0 0 0-.78.42Z" fill="currentColor"/><path d="M15.2 5v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+              <button class="icon-btn" id="revealBtn" title="Show in folder" aria-label="Show in folder">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M2.8 6.3A1.4 1.4 0 0 1 4.2 4.9h3.4l1.6 1.8h6.6a1.4 1.4 0 0 1 1.4 1.4v6.6a1.4 1.4 0 0 1-1.4 1.4H4.2a1.4 1.4 0 0 1-1.4-1.4V6.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="icon-btn" id="closeFileBtn" title="Close file (Esc)" aria-label="Close file">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5.5 5.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="stage"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="dropOverlay" hidden>
+      <div class="drop-card">
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 15V5m0 0L8 9m4-4 4 4M5 15.5v1.8A2.2 2.2 0 0 0 7.2 19.5h9.6a2.2 2.2 0 0 0 2.2-2.2v-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="drop-title">Drop to open</div>
+        <div class="drop-sub">Release the file to view it in RustiPlay</div>
+      </div>
+    </div>
+
+    <div id="defaultPrompt" class="modal-backdrop default-backdrop" hidden>
+      <div class="modal-card default-card" role="dialog" aria-modal="true" aria-labelledby="dpTitle" aria-describedby="dpSub">
+        <div class="dp-art" aria-hidden="true">
+          <span class="dp-ring dp-ring-1"></span>
+          <span class="dp-ring dp-ring-2"></span>
+          <span class="dp-logo">
+            <svg viewBox="0 0 24 24" width="32" height="32"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="none" stroke="#8fe3d2" stroke-width="1.6"/><path d="M9.6 7.6v8.8a.6.6 0 0 0 .92.5l6.9-4.4a.6.6 0 0 0 0-1l-6.9-4.4a.6.6 0 0 0-.92.5Z" fill="#ededf2"/></svg>
+          </span>
+        </div>
+        <h2 class="modal-title dp-title" id="dpTitle">Make RustiPlay your default app?</h2>
+        <p class="modal-sub dp-sub" id="dpSub">Open your files in RustiPlay when you double-click them in File Explorer. You can change this later in Settings.</p>
+        <div class="dp-chips" id="dpChips" aria-hidden="true">
+          <span class="dp-chip pop" style="--i:0"><i style="background:#e06c5a"></i>PDF</span>
+          <span class="dp-chip pop" style="--i:1"><i style="background:#b8a6ff"></i>Documents</span>
+          <span class="dp-chip pop" style="--i:2"><i style="background:#7fa650"></i>Spreadsheets</span>
+          <span class="dp-chip pop" style="--i:3"><i style="background:#8fe3d2"></i>Photos</span>
+          <span class="dp-chip pop" style="--i:4"><i style="background:#9b7cf0"></i>Video</span>
+          <span class="dp-chip pop" style="--i:5"><i style="background:#d9b25a"></i>Audio</span>
+        </div>
+        <div class="dp-ok" id="dpOk" hidden>
+          <span class="dp-ok-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path class="dp-tick" d="M5.5 12.6l4.2 4.2L18.6 7.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span id="dpOkText">RustiPlay is now your default app.</span>
+        </div>
+        <div class="dp-check-row">
+          <button class="dp-check" id="dpNever" type="button" role="checkbox" aria-checked="false">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Don't ask again</span>
+          </button>
+        </div>
+        <div class="set-actions dp-actions">
+          <button class="btn btn-ghost" id="dpLater" type="button">Not now</button>
+          <button class="btn btn-primary" id="dpMake" type="button">Make RustiPlay default</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingsModal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <button class="icon-btn modal-close" id="settingsClose" title="Close (Esc)" aria-label="Close settings">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M5.5 5.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <h2 class="modal-title" id="settingsTitle">Settings</h2>
+        <p class="modal-sub">Open your files in RustiPlay when you double-click them in File Explorer.</p>
+        <div class="set-section">
+          <div class="set-row-head">
+            <div class="set-head-text">
+              <div class="set-label">Default app</div>
+              <div class="set-desc" id="assocSummary">Checking default apps…</div>
+            </div>
+            <span class="set-pill" id="assocPill">…</span>
+          </div>
+          <div class="set-groups" id="assocGroups"></div>
+          <div class="set-actions">
+            <button class="btn btn-primary" id="makeDefaultBtn">Make RustiPlay the default</button>
+            <button class="btn btn-ghost" id="openWinDefaultsBtn">Windows default apps</button>
+          </div>
+          <p class="set-note">RustiPlay sets all supported file types at once. If Windows still asks for a type, pick RustiPlay once and click Always.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal-backdrop" hidden>
+      <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <h2 class="modal-title" id="confirmTitle">Unsaved changes</h2>
+        <p class="modal-sub" id="confirmMsg"></p>
+        <div class="set-actions" id="confirmActions"></div>
+      </div>
+    </div>
+
+    <div id="toasts"></div>
+  </div>
+
+  <script src="./mock.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

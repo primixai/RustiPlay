@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustiPlay Setup</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <div class="brand" data-tauri-drag-region>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="none" stroke="#b8a6ff" stroke-width="1.8"/><path d="M9.6 7.6v8.8a.6.6 0 0 0 .92.5l6.9-4.4a.6.6 0 0 0 0-1l-6.9-4.4a.6.6 0 0 0-.92.5Z" fill="#ededf2"/></svg>
+        </span>
+        <span class="brand-name">RustiPlay Setup</span>
+      </div>
+      <div class="title-drag" data-tauri-drag-region></div>
+      <div class="win-controls">
+        <button class="win-btn" id="winMin" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+        <button class="win-btn close" id="winClose" title="Close" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="installView" class="view">
+        <div class="head">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="none" stroke="#b8a6ff" stroke-width="1.7"/><path d="M9.6 7.6v8.8a.6.6 0 0 0 .92.5l6.9-4.4a.6.6 0 0 0 0-1l-6.9-4.4a.6.6 0 0 0-.92.5Z" fill="#ededf2"/></svg>
+          </div>
+          <div class="head-text">
+            <h1 class="title">Install RustiPlay</h1>
+            <p class="sub" id="subLine">For this user only. No admin rights needed.</p>
+          </div>
+        </div>
+
+        <label class="label" for="dirInput">Install location</label>
+        <div class="row">
+          <input id="dirInput" class="field" type="text" spellcheck="false" autocomplete="off" placeholder="C:\Users\You\AppData\Local\Programs\RustiPlay" />
+          <button class="btn btn-ghost" id="browseBtn" type="button">Browse</button>
+        </div>
+
+        <div class="label label-gap">Options</div>
+        <div class="opts">
+          <button class="opt on" id="optDesktop" type="button" role="checkbox" aria-checked="true">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Desktop shortcut</span>
+          </button>
+          <button class="opt on" id="optStart" type="button" role="checkbox" aria-checked="true">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Start Menu shortcut</span>
+          </button>
+        </div>
+
+        <div class="foot">
+          <span class="meta" id="footMeta"></span>
+          <div class="btns">
+            <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="installBtn" type="button">Install</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="progressView" class="view center" hidden>
+        <h2 class="ctitle" id="progTitle">Installing RustiPlay</h2>
+        <p class="csub" id="progText">Preparing…</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar">
+          <div class="bar-fill" id="progFill"></div>
+        </div>
+        <div class="bar-meta"><span id="progPct">0%</span></div>
+      </section>
+
+      <section id="doneView" class="view center" hidden>
+        <div class="ok-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.6l4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 class="ctitle">RustiPlay is installed</h2>
+        <p class="csub">You can open it now, or close this window.</p>
+        <div class="path-box" id="donePath"></div>
+        <div class="cbtns">
+          <button class="btn btn-ghost" id="doneClose" type="button">Close</button>
+          <button class="btn btn-primary" id="doneOpen" type="button">Open RustiPlay</button>
+        </div>
+      </section>
+
+      <section id="errorView" class="view center" hidden>
+        <div class="err-icon" aria-hidden="true">!</div>
+        <h2 class="ctitle" id="errTitle">Could not install RustiPlay</h2>
+        <p class="csub selectable" id="errText"></p>
+        <p class="csub hint" id="errLog"></p>
+        <div class="cbtns">
+          <button class="btn btn-ghost" id="errClose" type="button">Close</button>
+          <button class="btn btn-primary" id="errBack" type="button">Back</button>
+        </div>
+      </section>
+
+      <section id="removeView" class="view center" hidden>
+        <h2 class="ctitle">Remove RustiPlay?</h2>
+        <p class="csub">This removes the app, its shortcuts and the YouTube tools. Your own files are not touched.</p>
+        <div class="path-box" id="removePath"></div>
+        <div class="cbtns">
+          <button class="btn btn-ghost" id="removeCancel" type="button">Keep RustiPlay</button>
+          <button class="btn btn-danger" id="removeBtn" type="button">Remove</button>
+        </div>
+      </section>
+
+      <section id="removedView" class="view center" hidden>
+        <div class="ok-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.6l4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 class="ctitle">RustiPlay was removed</h2>
+        <p class="csub">You can close this window now.</p>
+        <div class="cbtns">
+          <button class="btn btn-primary" id="removedClose" type="button">Close</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
